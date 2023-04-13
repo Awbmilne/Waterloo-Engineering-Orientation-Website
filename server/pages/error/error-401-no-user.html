@@ -1,0 +1,68 @@
+
+<style>
+    *{
+		transition: all 0.6s;
+	}
+	
+	html {
+		height: 100%;
+	}
+	
+	body{
+		font-family: 'Lato', sans-serif;
+		color: #888;
+		margin: 0;
+	}
+	
+	#main{
+		display: table;
+		width: 100%;
+		height: 100vh;
+		text-align: center;
+	}
+	
+	.fof{
+		  display: table-cell;
+		  vertical-align: middle;
+	}
+	
+	.fof h1{
+		  font-size: 50px;
+		  display: inline-block;
+		  padding-right: 12px;
+		  animation: type .5s alternate infinite;
+	}
+	
+	@keyframes type{
+		  from{box-shadow: inset -3px 0px 0px #888;}
+		  to{box-shadow: inset -3px 0px 0px transparent;}
+	}
+
+	input[type=submit] {
+		padding:5px 15px; 
+		background:#888; 
+		border:0 none;
+		cursor:pointer;
+		-webkit-border-radius: 15px;
+		border-radius: 15px; 
+		color: white;
+		font-size: 40px;
+		text-decoration: none;
+	}
+
+	input[type=submit]:focus, input[type=submit]:hover{
+		background-color: #6a00b1;
+	}
+</style>
+
+<div id="main">
+	<div class="fof">
+			<h1>Error 401: Unauthorized</h1>
+			<h2>Your Watiam was not found in the orientation database, Talk to your leaders or email <a href="mailto:engoteam@uwaterloo.ca" target="_blank" rel="noopener noreferrer">engoteam@uwaterloo.ca</a> for help.</h2>
+			<br/>
+			<br/>
+			<br/>
+			<input type="submit" value="Return to Orientation Homepage" 
+    			onclick="window.location='/';"/>
+	</div>
+</div>

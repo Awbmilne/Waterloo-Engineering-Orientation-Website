@@ -1,0 +1,1 @@
+This folder contains the original hardhat images along with the reduced footprint images. The reduced images were created using the "Crunch" lossy png compression tool (https://github.com/chrissimpkins/Crunch).

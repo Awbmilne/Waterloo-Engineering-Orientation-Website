@@ -1,0 +1,244 @@
+stages:
+  # - security
+  - build
+  - deploy
+  - repair
+  - destroy
+
+variables:
+  PM2_PATH: node ~/pm2-local/node_modules/pm2/bin/pm2
+
+# ## -------- SECURITY SCANS -------- ##
+# sast:
+#   stage: security
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE =~ "merge_request_event" && $CI_COMMIT_BRANCH =~ "main"'
+#       when: never # Dont run on branches other than main, unless its in a merge-request
+#     - when: on_success
+
+# nodejs-scan-sast:
+#   stage: security
+#   rules:
+#     - if: '$CI_PIPELINE_SOURCE =~ "merge_request_event" && $CI_COMMIT_BRANCH =~ "main"'
+#       when: never # Dont run on branches other than main, unless its in a merge-request
+#     - when: on_success
+# include:
+# - template: Security/SAST.gitlab-ci.yml
+
+
+
+## ----------- BUILD ----------- ##
+build-staging:
+  stage: build
+  image: node:18-alpine
+  script:
+    # Copy node .env file to client
+    - cp $NODE_ENV_STAGING ./client/.env
+    # Build the client
+    - cd ./client && npm install && cd ../
+    - cd ./client && npm run build && cd ../
+    # Update the server npm packages
+    - cd ./server && npm install && cd ../
+  artifacts:
+    paths:
+      - client/build
+      - server/node_modules
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: never # Dont run on main branch
+    - when: always # Always run otherwise
+
+build-production:
+  stage: build
+  image: node:18-alpine
+  script:
+    # Copy node .env file to client
+    - cp $NODE_ENV_PRODUCTION ./client/.env
+    # Build the client
+    - cd ./client && npm install && cd ../
+    - cd ./client && npm run build && cd ../
+    # Update the server npm packages
+    - cd ./server && npm install && cd ../
+  artifacts:
+    paths:
+      - client/build
+      - server/node_modules
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always # Only run on main branch
+    - when: never # Dont run otherwise
+
+
+## -------- DEPLOYMENT -------- ##
+.deploy-base:
+  image: alpine
+  before_script:
+    # Install rsync and ssh
+    - apk add openssh rsync
+    - 'command -v ssh-agent >/dev/null || ( apk add openssh-client )'
+    - eval $(ssh-agent -s)
+    # Configure ssh
+    - chmod 400 "$SSH_PRIVATE_KEY"
+    - ssh-add "$SSH_PRIVATE_KEY"
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  allow_failure: false
+
+deploy-staging:
+  extends: .deploy-base
+  stage: deploy
+  script:
+    # Copy SAML credentials to certs folder
+    - cp $SAML_PRIV_FILENAME ./server/certs/uwaterloo_eng_orientation.key
+    - cp $SAML_CERT_FILENAME ./server/certs/uwaterloo_eng_orientation.cert
+    # Stop the client and server applications
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-client-staging"
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-server-staging"
+    # Copy server .env file
+    - cp $NODE_ENV_STAGING ./server/.env
+    # Push the Client build to the server
+    - rsync --delete -avz ./client/build/ $HOST_ADDRESS:~/www/client
+    # Copy Client and Server to remote server
+    - rsync --delete -avz ./server/ $HOST_ADDRESS:~/www/server
+    # Restart the services
+    - ssh $HOST_ADDRESS "$PM2_PATH start eng-orientation-client-staging"
+    - ssh $HOST_ADDRESS "$PM2_PATH start eng-orientation-server-staging"
+  environment:
+    name: staging
+    url: https://dev.engorientation.uwaterloo.ca
+    on_stop: kill-staging
+  needs:
+    - job: build-staging
+      optional: false
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: manual # Only allow staging deploy from non-main branch
+    - when: never # Dont run otherwise
+
+deploy-production:
+  extends: .deploy-base
+  stage: deploy
+  script:
+    # Copy SAML credentials to certs folder
+    - cp $SAML_PRIV_FILENAME ./server/certs/uwaterloo_eng_orientation.key
+    - cp $SAML_CERT_FILENAME ./server/certs/uwaterloo_eng_orientation.cert
+    # Stop the client and server applications
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-client"
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-server"
+    # Copy server .env file
+    - cp $NODE_ENV_PRODUCTION ./server/.env
+    # Push the Client build to the server
+    - rsync --delete -avz ./client/build/ $HOST_ADDRESS:~/www/client
+    # Copy Client and Server to remote server
+    - rsync --delete -avz ./server/ $HOST_ADDRESS:~/www/server
+    # Restart the services
+    - ssh $HOST_ADDRESS "$PM2_PATH start eng-orientation-client"
+    - ssh $HOST_ADDRESS "$PM2_PATH start eng-orientation-server"
+  environment:
+    name: production
+    url: https://engorientation.uwaterloo.ca
+    on_stop: kill-production
+  needs:
+    - job: build-production
+      optional: false
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: on_success # Only allow production deploy from main branch
+    - when: never # Dont run otherwise
+
+
+## -------- DEPLOYMENT KILL -------- ##
+.kill-base:
+  stage: destroy
+  image: alpine
+  before_script:
+    - apk add openssh rsync
+    - 'command -v ssh-agent >/dev/null || ( apk add openssh-client )'
+    - eval $(ssh-agent -s)
+    - chmod 400 "$SSH_PRIVATE_KEY"
+    - ssh-add "$SSH_PRIVATE_KEY"
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  allow_failure: false
+
+kill-staging:
+  extends: .kill-base
+  script: 
+    # Stop the client and server applications
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-client-staging"
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-server-staging"
+  environment:
+    name: staging
+    action: stop
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: manual # Only allow killing production from main branch
+      allow_failure: true # Make optional, so pipeline shows as successful
+    - when: never # Dont run otherwise
+
+kill-production:
+  extends: .kill-base
+  script: 
+    # Stop the client and server applications
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-client"
+    - ssh $HOST_ADDRESS "$PM2_PATH stop eng-orientation-server"
+  environment:
+    name: production
+    action: stop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual # Only allow killing production from main branch
+      allow_failure: true # Make optional, so pipeline shows as successful
+    - when: never # Dont run otherwise
+
+
+## -------- DEPLOYMENT RESURECT -------- ##
+# Depolyment sometimes has issues where PM2 loses the instances (on server reboot)
+# This "resurrects" the instances and fixes the deployment.
+.resurrect-base:
+  stage: repair
+  image: alpine
+  before_script:
+    - apk add openssh rsync
+    - 'command -v ssh-agent >/dev/null || ( apk add openssh-client )'
+    - eval $(ssh-agent -s)
+    - chmod 400 "$SSH_PRIVATE_KEY"
+    - ssh-add "$SSH_PRIVATE_KEY"
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  allow_failure: false
+  needs: []
+
+resurrect-staging:
+  extends: .resurrect-base
+  script: 
+    # Ressurect pm2 instances
+    - ssh $HOST_ADDRESS "$PM2_PATH resurrect"
+  environment:
+    name: staging
+    on_stop: kill-staging
+  rules:
+    - if: '$CI_COMMIT_BRANCH != "main"'
+      when: manual # Only allow killing production from main branch
+      allow_failure: true # Make optional, so pipeline shows as successful
+    - when: never # Dont run otherwise
+
+resurrect-production:
+  extends: .resurrect-base
+  script: 
+    # Ressurect pm2 instances
+    - ssh $HOST_ADDRESS "$PM2_PATH resurrect"
+  environment:
+    name: production
+    on_stop: kill-production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual # Only allow killing production from main branch
+      allow_failure: true # Make optional, so pipeline shows as successful
+    - when: never # Dont run otherwise

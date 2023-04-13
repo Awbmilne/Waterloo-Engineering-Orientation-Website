@@ -1,0 +1,77 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "compounds": [
+        {
+            "name": "App + Firefox Debug",
+            "configurations": [
+                "DC: Client",
+                "DC: API",
+                "Firefox Debug"
+            ],
+            "preLaunchTask": "Run Docker Compose Up",
+            "stopAll": true,
+        }
+    ],
+    "configurations": [
+        {
+            "name": "DC: Client",
+            "type": "node",
+            "request": "attach",
+            "remoteRoot": "/app",
+            "localRoot": "${workspaceFolder}/client",
+            "address": "localhost",
+            "port": 9231,
+            "restart": true,
+            "skipFiles": [
+                "<node_internals>/**",
+                "node_modules/**"
+            ],
+            "postDebugTask": "Run Docker Compose Down"
+        },
+        {
+            "name": "DC: API",
+            "type": "node",
+            "request": "attach",
+            "remoteRoot": "/app",
+            "localRoot": "${workspaceFolder}/server",
+            "address": "localhost",
+            "port": 9230,
+            "restart": true,
+            "skipFiles": [
+                "<node_internals>/**",
+                "node_modules/**"
+            ],
+        },
+        {
+            "name": "Firefox Debug",
+            "type": "firefox",
+            "request": "launch",
+            "reAttach": true,
+            "reloadOnAttach": true,
+            "clearConsoleOnReload": true,
+            "showConsoleCallLocation": true,
+            "url": "https://localhost:8443",
+            "tabFilter": [
+                "https://localhost:8443/*",
+                "http://localhost:8080/*",
+            ],
+            "webRoot": "${workspaceFolder}/client",
+            "skipFiles": [
+                "**/node_modules"
+            ],
+            "pathMappings": [
+                {
+                    "url": "https://localhost:8443/app/src",
+                    "path": "${workspaceFolder}/client/src"
+                },
+                {
+                    "url": "https://localhost:8443/app/public",
+                    "path": "${workspaceFolder}/client/public"
+                }
+            ],
+        }
+    ],
+}

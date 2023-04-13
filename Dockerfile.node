@@ -1,0 +1,17 @@
+######################
+# The purpose of this docker image is to provide a base image for NodeJS development.
+# It is based on the official NodeJS image, but adds a non-root that is linked to the
+# host user. Under WSL, Linux, and Mac, this allows the container to write files to the
+# host filesystem and maintain correct permissions.
+######################
+
+FROM node:18-bookworm
+ARG UID
+ARG GID
+
+# Update the package list, install sudo, create a non-root user, and grant password-less sudo permissions
+RUN addgroup --gid $GID dev || echo "Group already exists" && \
+    adduser --uid $UID --gid $GID --disabled-password dev || (usermod -u $((UID+1)) $(id -nu $UID); adduser --uid $UID --gid $GID --disabled-password dev)
+
+# Set the non-root user as the default user
+USER $UID

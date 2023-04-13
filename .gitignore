@@ -1,0 +1,28 @@
+# Ignore build directories
+out
+client/node_modules
+server/node_modules
+client/build
+server/build
+
+# Ignore server certificates. Applies when updating the host servers certificates.
+# These certs would be created by the cert scripts
+server/certs/*production.cert
+server/certs/*production.key
+server/certs/*staging.cert
+server/certs/*staging.key
+
+# Ignore production and staging .env files, these are kept on gitlab CI/CD variables.
+client/production.env
+client/staging.env
+server/production.env
+server/staging.env
+
+# Ignore files with ".no-keep." in their filename, to mitigate accidental storing of
+# sensitive data.
+**/*.no-keep.*
+# Continuation, ignore datafiles by default. This mitigates issues of FY student
+# information being commited to the codebase accidentally.
+**.sql
+**.csv
+**.json

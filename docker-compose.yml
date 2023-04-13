@@ -1,0 +1,137 @@
+version: '3.8'
+
+x-general-variables: &general-variables
+  NODE_ENV: development
+  HOST_ADDRESS: localhost
+  HTTP_PORT: 8080
+  HTTPS_PORT: 8443
+  REACT_APP_HOST_ADDRESS: localhost
+  REACT_APP_HTTP_PORT: 8080
+  REACT_APP_HTTPS_PORT: 8443
+
+x-sql-variables: &sql-variables
+  MYSQL_HOST: foc-database
+  MYSQL_DATABASE: orientation
+  MYSQL_USER: MYSQL_USER
+  MYSQL_PASSWORD: MYSQL_PASSWORD
+
+services:
+  nginx:
+    container_name: eng-oweek-web-nginx
+    image: nginx:alpine
+    restart: always
+    environment:
+      <<: *general-variables
+    depends_on:
+      - api
+      - client
+    ports:
+      - 8080:8080
+      - 8443:8443
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/templates/default.conf.template
+      - ./nginx/webhost.crt:/etc/nginx/webhost.crt
+      - ./nginx/webhost.key:/etc/nginx/webhost.key
+      - ./nginx/dhparam.pem:/etc/nginx/dhparam.pem
+    networks:
+      orientation-web:
+
+  client:
+    container_name: eng-oweek-web-client
+    build:
+      context: ./
+      dockerfile: Dockerfile.node
+      args:
+        UID: ${HOST_UID}
+        GID: ${HOST_GID}
+    ports:
+      - 8082:3000
+      - 9231:9229
+    working_dir: /app
+    volumes:
+      - ./client:/app
+    environment:
+      <<: [*general-variables]
+      PORT: 3000
+      WATCHPACK_POLLING: true
+      REACT_APP_AUTH_COOKIE_NAME: foc-session
+      REACT_APP_USER_COOKIE_NAME: foc-user
+    command: > 
+      sh -c "npm install &&
+             npm run debug"
+    networks:
+      orientation-web:
+        aliases:
+          - foc-client
+
+  api:
+    container_name: eng-oweek-web-api
+    build:
+      context: ./
+      dockerfile: Dockerfile.node
+      args:
+        UID: $HOST_UID
+        GID: $HOST_GID
+    depends_on:
+      - database
+    ports:
+      - 8083:3001
+      - 9230:9229
+    working_dir: /app
+    volumes:
+      - ./server:/app
+    environment:
+      <<: [*general-variables, *sql-variables]
+      PORT: 3001
+      AUTH_ADFS_CERT: '/app/certs/WaterlooADFStest.crt'
+      AUTH_SAML_PRIV: '/app/certs/uwaterloo_eng_orientation_dev.key'
+      AUTH_SAML_CERT: '/app/certs/uwaterloo_eng_orientation_dev.cert'
+      AUTH_SERVICE_ID: 'uwaterloo:eng_orientation_dev'
+      AUTH_ADDRESS: https://adfstest.uwaterloo.ca/adfs/ls
+      AUTH_CALLBACK_URL: https://localhost:8443/login/callback
+      SESSION_SECRET: 'DEV_SESSION_SECRET'
+      AUTH_COOKIE_NAME: foc-session
+      USER_COOKIE_NAME: foc-user
+    command: > 
+      sh -c "npm install &&
+             npm run debug"
+    networks:
+      orientation-web:
+        aliases:
+          - foc-api
+
+  database:
+    container_name: eng-oweek-web-database
+    image: mysql
+    restart: always
+    cap_add:
+      - SYS_NICE
+    volumes:
+      # SQL scripts are run in alphabetical order, hence the number prefixes in
+      # the database folder file names
+      - ./database:/docker-entrypoint-initdb.d 
+    ports:
+      - "9906:3306"
+    environment:
+      <<: *sql-variables
+      MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
+    networks:
+      orientation-web:
+        aliases:
+          - foc-database
+
+  adminer:
+    container_name: eng-oweek-web-adminer
+    image: adminer:latest
+    restart: always
+    ports:
+      - 8081:8080
+    depends_on:
+      - database
+    environment:
+      ADMINER_DEFAULT_SERVER: foc-database
+    networks:
+      orientation-web:
+
+networks:
+  orientation-web:

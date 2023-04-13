@@ -1,0 +1,61 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Docker Compose Up",
+            "type": "shell",
+            "command": "HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose up --detach",
+            "windows": {
+                "command": "echo 'This functionality is not supported on Windows. Please work with this codebase under WSL' && exit 1"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "dependsOn": [
+                "RunDockerComposeDown"
+            ]
+        },
+        {
+            "label": "Run Docker Compose Up - Clean",
+            "type": "shell",
+            "command": "HOST_UID=$(id -u) HOST_GID=$(id -g) docker-compose up --build --force-recreate --no-deps --detach",
+            "windows": {
+                "command": "echo 'This functionality is not supported on Windows. Please work with this codebase under WSL' && exit 1"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "dependsOn": [
+                "RunDockerComposeDown"
+            ]
+        },
+        {
+            "label": "Run Docker Compose Down",
+            "type": "shell",
+            "command": "docker-compose down",
+            "windows": {
+                "command": "echo 'This functionality is not supported on Windows. Please work with this codebase under WSL' && exit 1"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build Client Application",
+            "type": "shell",
+            "command": "HOST_UID=$(id -u) HOST_GID=$(id -g) docker-compose exec client bash -c 'npm install && npm run build'",
+            "windows": {
+                "command": "echo 'This functionality is not supported on Windows. Please work with this codebase under WSL' && exit 1"
+            },
+            "problemMatcher": [],
+            "dependsOn": [
+                "Run Docker Compose Up"
+            ],
+        }
+    ]
+  }

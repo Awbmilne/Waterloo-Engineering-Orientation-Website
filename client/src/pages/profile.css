@@ -1,0 +1,149 @@
+
+.gradient-fy {
+  /* fallback for old browsers */
+  background: rgb(240, 184, 0);
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(255, 225, 128), rgb(240, 184, 0));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(255, 225, 128), rgb(240, 184, 0));
+
+  color: black;
+}
+
+.gradient-big {
+  /* fallback for old browsers */
+  background: #00aa39;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, #6bff9c, #00812b);
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, #6bff9c, #00812b);
+
+  color: black;
+}
+
+.gradient-huge {
+  /* fallback for old browsers */
+  background: rgb(126, 11, 11);
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(255, 104, 104), rgb(126, 11, 11));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(255, 104, 104), rgb(126, 11, 11));
+
+  color: black;
+}
+
+.gradient-comhuge {
+  /* fallback for old browsers */
+  background: rgb(87, 0, 0);
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(255, 5, 5), rgb(255, 145, 0));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(255, 145, 0), rgb(255, 5, 5));
+
+  color: black;
+}
+
+.gradient-edcom {
+  /* fallback for old browsers */
+  background: #000000;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(87, 87, 87), rgb(0, 0, 0));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(87, 87, 87), rgb(0, 0, 0));
+
+  color: white;
+}
+
+.gradient-comedcom {
+  /* fallback for old browsers */
+  background: #000000;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(0, 0, 0), rgb(216, 216, 216));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(0, 0, 0), rgb(216, 216, 216));
+
+  color: white;
+}
+
+.gradient-media {
+  /* fallback for old browsers */
+  background: rgb(224, 123, 0);
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(255, 200, 132), rgb(224, 123, 0));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(255, 200, 132), rgb(224, 123, 0));
+
+  color: black;
+}
+
+.gradient-media-lead {
+  /* fallback for old browsers */
+  background: rgb(202, 98, 0);
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, rgb(255, 208, 0), rgb(155, 75, 0));
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, rgb(255, 208, 0), rgb(155, 75, 0));
+
+  color: black;
+}
+
+.gradient-foc {
+  /* fallback for old browsers */
+  background: #008080;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  /* background: -webkit-linear-gradient(to right bottom, rgb(143, 255, 255), rgb(0, 128, 128)); */
+  background-image: linear--webkit-linear-gradient(-45deg, red,orange,yellow,green,blue,indigo,violet); 
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  /* background: linear-gradient(to right bottom, rgb(143, 255, 255), rgb(0, 128, 128)); */
+  background-image: linear-gradient(-45deg, red,orange,yellow,green,blue,indigo,violet); 
+
+  color: white;
+  text-shadow: 0 0 5px #000;
+}
+.no-shadow {
+  text-shadow: none;
+}
+
+.gradient-nld {
+  /* fallback for old browsers */
+  background: #21005e;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, #965eff, #21005e);
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, #965eff, #21005e);
+
+  color: white;
+}
+
+.gradient-prez {
+  /* fallback for old browsers */
+  background: #a1a1a1;
+  
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: -webkit-linear-gradient(to right bottom, #ebebeb, #a1a1a1);
+  
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  background: linear-gradient(to right bottom, #ebebeb, #a1a1a1);
+
+  color: black;
+}

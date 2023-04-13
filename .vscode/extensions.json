@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "inferrinizzard.prettier-sql-vscode",
+        "ms-azuretools.vscode-docker",
+        "dbaeumer.vscode-eslint",
+        "firefox-devtools.vscode-firefox-debug",
+        "VisualStudioExptTeam.vscodeintellicode",
+        "Gruntfuggly.todo-tree",
+        "jebbs.plantuml",
+    ]
+}

@@ -1,0 +1,148 @@
+:root {
+    --lred: #EF4143;
+    --dred: #BE0001;
+    --lorange: #FCA95B;
+    --dorange: #F06703;
+    --lyellow: #FEFF9C;
+    --dyellow: #dac400;
+    --lgreen: #92FC7A;
+    --dgreen: #3CAD00;
+    --lteal: #83F4C8;
+    --dteal: #038f71;
+    --lblue: #A2CCFF;
+    --dblue: #1F00DB;
+    --lpurple: #C3ADFF;
+    --dpurple: #9400FE;
+    --lpink: #F890DF;
+    --dpink: #D516AF;
+    --lbrown: #988363;
+    --dbrown: #6B3D02;
+    --lblack: #404040;
+    --dblack: #000000;
+    --navy: #002e5c;
+    --prez: white;
+    --foc: #28b697;
+    --nld: #21005e;
+}
+
+.dred {
+    background-color: var(--dred) !important;
+    color: white !important;
+}
+
+.dorange {
+    background-color: var(--dorange) !important;
+    /* color: white; */
+    color: black !important;
+}
+
+.dyellow {
+    background-color: var(--dyellow) !important;
+    /* color: white; */
+    color: black !important;
+}
+
+.dgreen {
+    background-color: var(--dgreen) !important;
+    color: white !important;
+}
+
+.dteal {
+    background-color: var(--dteal) !important;
+    color: white !important;
+}
+
+.dblue {
+    background-color: var(--dblue) !important;
+    color: white !important;
+}
+
+.dpurple {
+    background-color: var(--dpurple) !important;
+    color: white !important;
+}
+
+.dpink {
+    background-color: var(--dpink) !important;
+    color: white !important;
+}
+
+.dbrown {
+    background-color: var(--dbrown) !important;
+    color: white !important;
+}
+
+.dblack {
+    background-color: var(--dblack) !important;
+    color: white !important;
+}
+
+.lred {
+    background-color: var(--lred) !important;
+    color: black !important;
+}
+
+.lorange {
+    background-color: var(--lorange) !important;
+    color: black !important;
+}
+
+.lyellow {
+    background-color: var(--lyellow) !important;
+    color: black !important;
+}
+
+.lgreen {
+    background-color: var(--lgreen) !important;
+    color: black !important;
+}
+
+.lteal {
+    background-color: var(--lteal) !important;
+    color: black !important;
+}
+
+.lblue {
+    background-color: var(--lblue) !important;
+    color: black !important;
+}
+
+.lpurple {
+    background-color: var(--lpurple) !important;
+    color: black !important;
+}
+
+.lpink {
+    background-color: var(--lpink) !important;
+    color: black !important;
+}
+
+.lbrown {
+    background-color: var(--lbrown) !important;
+    color: black !important;
+}
+
+.lblack {
+    background-color: var(--lblack) !important;
+    color: white !important;
+}
+
+.navy {
+    background-color: var(--navy) !important;
+    color: white !important;
+}
+
+.prez {
+    background-color: var(--prez) !important;
+    color: black !important;
+}
+
+.foc {
+    background-color: var(--foc) !important;
+    color: White !important;
+}
+
+.nld {
+    background-color: var(--nld) !important;
+    color: white !important;
+}
