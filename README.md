@@ -60,6 +60,12 @@ These diagrams provide a great overview of what is happening under the hood when
 Other pages are rendered similarly based on authentication and API requirements.
 
 ### Main Page
+*Image replacing rendered Plantuml for Github*
+![alt text](./assets/diagrams/plantuml1.png)
+
+<details>
+
+<summary> Original PlantUML </summary>
 
 ```plantuml
 ' Color theme
@@ -94,7 +100,17 @@ user <-- browser: Render /index
 deactivate browser
 ```
 
+</details>
+
+
 ### Profile Page
+*Image replacing rendered Plantuml for Github*
+![alt text](./assets/diagrams/plantuml2.png)
+
+<details>
+
+<summary> Original PlantUML </summary>
+
 ```plantuml
 skinparam sequenceMessageAlign reverseDirection
 
@@ -193,7 +209,16 @@ end
 user <-- browser: Render /profile
 ```
 
+</details>
+
 ### QR Code Scan
+*Image replacing rendered Plantuml for Github*
+![alt text](./assets/diagrams/plantuml3.png)
+
+<details>
+
+<summary> Original PlantUML </summary>
+
 ```plantuml
 skinparam sequenceMessageAlign reverseDirection
 
@@ -300,6 +325,8 @@ end
 |||
 user <-- browser: Render /qr/<code>
 ```
+
+</details>
 
 ## Development
 The hosting requirements of this webpage are quite complicated. The client application relys heavily on: backend api, database, and the universities ADFS authentications service. The API and database can be easily simulated using local services, but the ADFS service adopted by the university is not easily replicated on local systems. Fortunately, the university provides a staging version of the ADFS service that has more flexibility in configuration. Namely, despite requiring an HTTPS connection and signed TLS certificate, it allows us to configure the callback address to be localhost!
